@@ -1,121 +1,121 @@
----
-- citation_key: einstein1920relativity
-  entry_type: book
-  title: "Relativity: the Special and General Theory"
-  author: Einstein, Albert
-  year: 1920
-  publisher: Methuen & Co Ltd
-  html: relativity.html
-- citation_key: einstein1956investigations
-  entry_type: book
-  bibtex_show: true
-  title: Investigations on the Theory of the Brownian Movement
-  author: Einstein, Albert
-  year: 1956
-  publisher: Courier Corporation
-  preview: brownian-motion.gif
-- citation_key: einstein1950meaning
+- citation_key: yang2026macauwai
   entry_type: article
-  abbr: AJP
-  bibtex_show: true
-  title: The meaning of relativity
-  author: Einstein, Albert and Taub, AH
-  journal: American Journal of Physics
-  volume: "18"
-  number: "6"
-  pages: 403--404
-  year: 1950
-  publisher: American Association of Physics Teachers
-- citation_key: PhysRev.47.777
-  entry_type: article
-  abbr: PhysRev
-  title: Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?
-  author: Einstein*†, A. and Podolsky*, B. and Rosen*, N.
-  abstract: In a complete theory there is an element corresponding to each element
-    of reality. A sufficient condition for the reality of a physical quantity is the
-    possibility of predicting it with certainty, without disturbing the system. In
-    quantum mechanics in the case of two physical quantities described by non-commuting
-    operators, the knowledge of one precludes the knowledge of the other. Then either
-    (1) the description of reality given by the wave function in quantum mechanics
-    is not complete or (2) these two quantities cannot have simultaneous reality.
-    Consideration of the problem of making predictions concerning a system on the
-    basis of measurements made on another system that had previously interacted with
-    it leads to the result that if (1) is false then (2) is also false. One is thus
-    led to conclude that the description of reality as given by a wave function is
-    not complete.
-  journal: Phys. Rev.
-  location: New Jersey
-  volume: "47"
-  issue: "10"
-  pages: 777--780
-  numpages: "0"
-  year: 1935
-  month: may
-  publisher: American Physical Society,
-  doi: 10.1103/PhysRev.47.777
-  url: https://link.aps.org/doi/10.1103/PhysRev.47.777
-  html: https://journals.aps.org/pr/abstract/10.1103/PhysRev.47.777
-  pdf: example_pdf.pdf
-  altmetric: "248277"
-  dimensions: true
-  google_scholar_id: qyhmnyLat1gC
-  video: https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ
-  additional_info: ". *More Information* can be [found here](https://github.com/alshedivat/al-folio/)"
-  annotation: "* Example use of superscripts<br>† Albert Einstein"
+  title: "Rethinking cultural heritage communities: Insights from the case of Macau’s Wai"
+  author: Yang, Chengcheng
+  year: 2026
+  journal: Review of Culture (International Edition)
+  number: "81"
+  pages: 105–128
+  html: https://www4.icm.gov.mo/bookshop/en/bookdetail/2576
   selected: true
-  inspirehep_id: "3255"
-  month_numeric: "5"
-- citation_key: einstein1905molekularkinetischen
+  bibtex_show: true
+- citation_key: yang2026heritagecommunity
   entry_type: article
-  title: '{\"U}ber die von der molekularkinetischen Theorie der W{\"a}rme geforderte
-    Bewegung von in ruhenden Fl{\"u}ssigkeiten suspendierten Teilchen'
-  author: Einstein, A.
-  journal: Annalen der physik
-  volume: "322"
+  title: "The making of heritage community: spatial construction, logic of rights, and local practices in contemporary
+    China"
+  author: Yang, Chengcheng
+  year: 2026
+  journal: Asian Anthropology
+  month: March
+  doi: 10.1080/1683478X.2026.2630605
+  note: PhD Dissertation Highlight. Published online 12 March 2026.
+  selected: false
+  bibtex_show: true
+- citation_key: heyang2026hybridwork
+  entry_type: article
+  title: Does hybrid work decentralize labor markets? Evidence from Spain’s job-home networks
+  author: He, Junyao and Yang*, Chengcheng
+  year: 2026
+  journal: Applied Spatial Analysis and Policy
+  volume: "19"
+  pages: Article 271
+  doi: 10.1007/s12061-026-10044-9
+  annotation: "* Corresponding author"
+  selected: false
+  bibtex_show: true
+- citation_key: he2026differentstrokes
+  entry_type: article
+  title: "Different strokes for different folks: Remote work, heterogeneity, and restructuring of relocation networks
+    in the Netherlands"
+  author: He, Junyao and Ballas, D. and Pan, X. and Yang, Chengcheng
+  year: 2026
+  journal: Applied Geography
+  pages: Article 104176
+  doi: 10.1016/j.apgeog.2026.104176
+  selected: false
+  bibtex_show: true
+- citation_key: yang2025teabanquet
+  entry_type: incollection
+  title: Whose Tea Banquet? The Authenticity and Livingness of Jingshan Tea Banquet
+  author: Yang, Chengcheng
+  year: 2025
+  booktitle: "Tea as Intangible Cultural Heritage: History and Contemporary Practice in China"
+  pages: 319–346
+  publisher: New Classic Press
+  address: London, UK
+  isbn: 978-1-917143-77-6
+  selected: true
+  bibtex_show: true
+- citation_key: liuyang2025tripartite
+  entry_type: article
+  title: 遗产社区建构的三重性与保护实践的底层逻辑 [The tripartite nature of heritage community construction and the underlying logic
+    of conservation practice]
+  author: Liu, Z. and Yang*, Chengcheng
+  year: 2025
+  journal: 民族学刊 [Journal of Ethnology]
+  volume: "16"
+  number: "9"
+  pages: 110–118+163
+  doi: 10.3969/j.issn.1674-9391.2025.09.012
+  annotation: "* Corresponding author"
+  selected: true
+  bibtex_show: true
+- citation_key: yang2025zwolle
+  entry_type: article
+  title:
+    "城市建筑遗产的差异化更新：从真实性到活态性的平衡策略——基于荷兰兹沃勒市建筑遗产的案例分析 [Differentiated renewal of urban architectural heritage:
+    Balancing authenticity and vitality—A case study of architectural heritage in Zwolle, the Netherlands]"
+  author: Yang, Chengcheng
+  year: 2025
+  journal: 中国文化遗产 [China Cultural Heritage]
+  number: "2"
+  pages: 89–98
+  doi: 10.3969/j.issn.1672-7819.2025.02.014
+  selected: false
+  bibtex_show: true
+- citation_key: yang2025puertea
+  entry_type: article
+  title: "普洱茶的社会生命与意义建构——评《生熟有道：普洱茶的山林、市井和江湖》 [The Social Life and Significance Construction of Pu’er Tea: A Review
+    of Ways of Being Raw and Cooked: The Social Topography of Pu’er Tea]"
+  author: Yang, Chengcheng
+  year: 2025
+  journal: 民间文化论坛 [Folk Culture Forum]
+  number: "4"
+  doi: 10.16814/j.cnki.1008-7214.2025.04.013
+  note: Book review.
+  selected: false
+  bibtex_show: true
+- citation_key: yang2024thirdspace
+  entry_type: article
+  title: "迈向第三空间：城市更新中遗产社区的情感流变与异质性认同 [Toward the Third Space: Emotional Dynamics and Heterogeneous Identities in
+    Heritage Communities during Urban Renewal]"
+  author: Yang, Chengcheng
+  year: 2024
+  journal: 热带地理 [Tropical Geography]
+  volume: "44"
   number: "8"
-  pages: 549--560
-  year: 1905
-  publisher: Wiley Online Library
-- citation_key: einstein1905movement
-  entry_type: article
-  abbr: Ann. Phys.
-  title: Un the movement of small particles suspended in statiunary liquids required
-    by the molecular-kinetic theory 0f heat
-  author: Einstein, A.
-  journal: Ann. Phys.
-  volume: "17"
-  pages: 549--560
-  year: 1905
-- citation_key: einstein1905electrodynamics
-  entry_type: article
-  title: On the electrodynamics of moving bodies
-  author: Einstein, A.
-  year: 1905
-- citation_key: einstein1905photoelectriceffect
-  entry_type: article
+  pages: 1410–1422
+  doi: 10.13284/j.cnki.rddl.20230885
+  selected: false
   bibtex_show: true
-  abbr: Ann. Phys.
-  title: '{{\"U}ber einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen
-    Gesichtspunkt}'
-  author: Einstein, Albert
-  abstract: This is the abstract text.
-  journal: Ann. Phys.
-  volume: "322"
-  number: "6"
-  pages: 132--148
-  year: 1905
-  doi: 10.1002/andp.19053220607
-  award: Albert Einstein receveid the **Nobel Prize in Physics** 1921 *for his services
-    to Theoretical Physics, and especially for his discovery of the law of the photoelectric
-    effect*
-  award_name: Nobel Prize
-- citation_key: przibram1967letters
-  entry_type: book
+- citation_key: yang2023industrialheritage
+  entry_type: article
+  title: 工业遗产适应性更新的城市公共空间转向 [The shift of urban public space towards adaptive renewal of industrial heritage]
+  author: Yang, Chengcheng
+  year: 2023
+  journal: 城市观察 [Urban Insight]
+  number: "2"
+  pages: 123–135+163
+  doi: 10.3969/j.issn.1674-7178.2023.02.010
+  selected: false
   bibtex_show: true
-  title: Letters on wave mechanics
-  author: Einstein, Albert and Schrödinger, Erwin and Planck, Max and Lorentz, Hendrik
-    Antoon and Przibram, Karl
-  year: 1967
-  publisher: Vision
-  preview: wave-mechanics.gif
-  abbr: Vision

@@ -7,7 +7,7 @@ Academic website based on [al-folio](https://github.com/alshedivat/al-folio), wi
 - [中文使用说明](CMS_GUIDE_zh.md)
 - [al-folio documentation](docs/README.md)
 
-The starter’s example content is retained for reference. Replace it with your own content in Pages CMS.
+Content and the portrait are based on Chengcheng Yang’s November 2026 CV. Template demonstrations have been removed. Blog and News are ready for future entries.
 
 ## Setup
 

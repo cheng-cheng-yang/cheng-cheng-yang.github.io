@@ -1,34 +1,36 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
-
+subtitle: Social and Cultural Anthropology · Heritage Studies · Digital and Multi-sited Ethnography
 profile:
   align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
-
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
-
+  image: chengcheng-yang.jpg
+  image_circular: false
+  more_info: <p>Visiting Research Fellow</p><p>Groningen, the Netherlands</p>
+selected_papers: true
+social: true
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
-
+  enabled: false
+  scrollable: false
+  limit: 3
 latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: false
+  scrollable: false
+  limit: 3
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+I am a Visiting Research Fellow at the University of Groningen’s Faculty of Religion, Culture and Society, hosted by Andrew J. M. Irving at the Centre for Religion and Heritage. I received my PhD in Sociology from Zhejiang University in 2025.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Add entries in Pages CMS under **Publications** and the site will render your [publications page](/publications/) automatically.
+My research examines cultural heritage, community formation, and cultural governance in China through long-term ethnographic fieldwork. I am particularly interested in how heritage is practised, negotiated, and sustained in everyday life, and how these processes relate to livelihoods, urban regeneration, and heritage tourism.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+My current work explores how digital platforms shape the social reproduction of living heritage. As an Affiliated Research Fellow with Cultural Mobilities Research (CuMoRe) at KU Leuven, hosted by Noel B. Salazar, I am developing an ethnographic study of platform embedding and cultural reproduction.
+
+## Research Interests
+
+- Heritage governance, community formation, and local practices
+- Living heritage, authenticity, and cultural reproduction
+- Digital platforms and multi-sited ethnography
+- Urban regeneration, heritage tourism, and livelihoods
+
+See my [Publications](/publications/), [Working Papers](/working-papers/), and [Projects](/projects/) for more about my research.

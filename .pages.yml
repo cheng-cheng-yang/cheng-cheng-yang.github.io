@@ -406,29 +406,14 @@ content:
             type: file
             options:
               media: documents
-          - name: cv_format
-            label: CV format
-            type: select
-            options:
-              values:
-                - rendercv
-                - jsonresume
-      - name: people-page
-        label: People page
+      - name: blog-page
+        label: Blog Page
         type: file
-        path: _pages/profiles.md
+        path: _pages/blog.md
+        format: code
         operations:
           create: false
           delete: false
-        format: code
-      - name: navigation
-        label: Submenus
-        type: file
-        path: _pages/dropdown.md
-        operations:
-          create: false
-          delete: false
-        format: code
   - name: writing
     label: Posts and projects
     type: group
@@ -584,86 +569,22 @@ content:
             label: Layout
             type: string
             hidden: true
-            default: course
+            default: page
           - name: year
             label: Year
             type: number
-          - name: term
-            label: Term
+          - name: institution
+            label: Institution
             type: string
-          - name: instructor
-            label: Instructor
+          - name: role
+            label: Teaching Role
             type: string
-          - name: location
-            label: Location
+          - name: period
+            label: Teaching Period
             type: string
-          - name: time
-            label: Time
-            type: string
-          - name: course_id
-            label: Course ID
-            type: string
-          - name: schedule
-            label: Schedule
-            type: object
-            list: true
-            fields:
-              - name: week
-                label: Week
-                type: number
-              - name: date
-                label: Date
-                type: string
-              - name: topic
-                label: Topic
-                type: string
-              - name: description
-                label: Description
-                type: text
-              - name: materials
-                label: Materials
-                type: object
-                list: true
-                fields:
-                  - name: name
-                    label: Name
-                    type: string
-                  - name: url
-                    label: URL
-                    type: string
-          - *id007
-      - name: books
-        label: Bookshelf
-        type: collection
-        path: _books
-        format: yaml-frontmatter
-        filename: "{primary}.md"
-        subfolders: false
-        view:
-          primary: title
-          fields:
-            - title
-        fields:
-          - name: title
-            label: Title
-            type: string
-            required: true
-          - name: author
-            label: Author
-            type: string
-          - name: year
-            label: Publication year
+          - name: importance
+            label: Display Order
             type: number
-          - name: cover
-            label: Cover image
-            type: image
-            options:
-              media: images
-          - name: layout
-            label: Layout
-            type: string
-            hidden: true
-            default: book-review
           - *id007
   - name: settings
     label: Settings and CV
@@ -769,37 +690,10 @@ content:
           - name: rss_icon
             label: Show RSS
             type: boolean
-      - name: repositories
-        label: GitHub repositories
-        type: file
-        path: _data/repositories.yml
-        operations:
-          create: false
-          delete: false
-        fields:
-          - name: github_users
-            label: GitHub users
-            type: string
-            list: true
-          - name: github_repos
-            label: Repositories (owner/name)
-            type: string
-            list: true
-          - name: repo_description_lines_max
-            label: Description lines
-            type: number
       - name: cv-data
-        label: CV data (RenderCV YAML)
+        label: CV Data
         type: file
         path: _data/cv.yml
-        operations:
-          create: false
-          delete: false
-        format: code
-      - name: json-resume
-        label: CV data (JSON Resume)
-        type: file
-        path: assets/json/resume.json
         operations:
           create: false
           delete: false

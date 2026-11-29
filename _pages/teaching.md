@@ -1,15 +1,20 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
-description: Course materials, schedules, and resources for classes taught.
+title: Teaching
+description: Teaching experience in anthropology, qualitative research, and urban culture.
 nav: true
-nav_order: 7
-calendar: true
+nav_order: 4
 ---
 
-This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
+I have taught undergraduate courses as a lecturer at Hangzhou City University and Shanghai Open University, and worked as a teaching assistant at Zhejiang University. I have also provided research supervision support for MA and MPA students.
 
-{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}
+{% assign courses = site.teachings | sort: 'importance' %}
+{% for course in courses %}
+## [{{ course.title }}]({{ course.url | relative_url }})
 
-{% include courses.liquid %}
+**{{ course.institution }} · {{ course.role }} · {{ course.period }}**
+
+{{ course.description }}
+
+{% endfor %}

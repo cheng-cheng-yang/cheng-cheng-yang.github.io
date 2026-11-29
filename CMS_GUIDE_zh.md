@@ -1,7 +1,7 @@
 # 网站与 Pages CMS 使用说明
 
-网站采用 al-folio，保留模板样式、示例内容和功能，并新增独立的 Working Papers 导航。
-模板中的爱因斯坦论文、简历、项目、课程和图片均为示例，不是账户持有人的真实信息。
+网站采用 al-folio，现已根据 Chengcheng Yang 的简历填入真实资料和照片。
+Publications 与 Working Papers 独立管理；模板演示文章、虚构人物、课程和媒体已经清理。
 
 ## 首次启用
 
@@ -15,17 +15,17 @@
 
 ## 编辑位置
 
-| 需要修改的内容                     | Pages CMS 中的位置                        |
-| ---------------------------------- | ----------------------------------------- |
-| 姓名、网站介绍、博客名称、主题开关 | Settings and CV → Website settings        |
-| 首页简介、照片、联系方式、首页模块 | Website pages → About / Home              |
-| 已发表论文                         | Research outputs → Publications           |
-| 工作论文、预印本、在审论文         | Research outputs → Working Papers         |
-| 新闻、博客、项目、课程             | Posts and projects 中对应栏目             |
-| 电子邮箱和社交账号                 | Settings and CV → Social links            |
-| 简历正文                           | Settings and CV → CV data (RenderCV YAML) |
-| 下载版简历                         | Website pages → CV page → CV PDF          |
-| 图片、论文 PDF                     | 对应字段中的上传选择器或 Media            |
+| 需要修改的内容                     | Pages CMS 中的位置                 |
+| ---------------------------------- | ---------------------------------- |
+| 姓名、网站介绍、博客名称、主题开关 | Settings and CV → Website settings |
+| 首页简介、照片、联系方式、首页模块 | Website pages → About / Home       |
+| 已发表论文                         | Research outputs → Publications    |
+| 工作论文、预印本、在审论文         | Research outputs → Working Papers  |
+| 新闻、博客、项目、课程             | Posts and projects 中对应栏目      |
+| 电子邮箱和社交账号                 | Settings and CV → Social links     |
+| 简历正文                           | Settings and CV → CV Data          |
+| 下载版简历                         | Website pages → CV page → CV PDF   |
+| 图片、论文 PDF                     | 对应字段中的上传选择器或 Media     |
 
 Publications 和 Working Papers 分别保存为两个文件中的可增删列表。
 点击列表的添加按钮填写一篇论文，保存后会自动提交到 GitHub；部署成功后网站更新。
@@ -39,8 +39,8 @@ Publications 和 Working Papers 分别保存为两个文件中的可增删列表
 - `Hide from the website` 可隐藏尚未准备公开的记录。
 - Publications 的 `Show among selected publications` 控制首页精选论文。
 - PDF、缩略图、头像可以直接上传；网站会自动适配 al-folio 所需路径。
-- `Citation key` 可留空自动生成。示例论文的键被博客引用，保留示例博客时不要改这些键。
-- 删除示例论文之前，可先删除对应的示例博客、项目或其中的示例引用。
+- `Citation key` 可留空自动生成。在博客中引用论文时请使用对应的键。
+- Blog 和 News 目前为空，可以直接添加普通 Markdown 记录。
 
 ## 技术说明
 
