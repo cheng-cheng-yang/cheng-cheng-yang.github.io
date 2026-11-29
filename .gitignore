@@ -19,3 +19,7 @@ vendor
 # Python bytecode from bin/ helper scripts
 __pycache__/
 *.pyc
+
+# Bibliographies generated from Pages CMS content
+_bibliography/cms_publications.bib
+_bibliography/working_papers.bib

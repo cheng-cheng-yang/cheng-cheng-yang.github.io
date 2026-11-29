@@ -1,0 +1,822 @@
+media:
+  - name: images
+    label: Images
+    input: assets/img
+    output: /assets/img
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - gif
+      - svg
+      - webp
+    categories:
+      - image
+  - name: publication-images
+    label: Publication thumbnails
+    input: assets/img/publication_preview
+    output: /assets/img/publication_preview
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - gif
+      - webp
+    categories:
+      - image
+  - name: documents
+    label: PDFs and documents
+    input: assets/pdf
+    output: /assets/pdf
+    extensions:
+      - pdf
+      - pptx
+      - docx
+      - zip
+settings:
+  content:
+    merge: true
+content:
+  - name: research
+    label: Research outputs
+    type: group
+    items:
+      - name: publications
+        label: Publications
+        type: file
+        path: _data/publications.yml
+        operations:
+          create: false
+          delete: false
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: author
+            label: Authors
+            type: string
+            required: true
+            description: Separate authors with " and ", e.g. Smith, Jane and Wang, Li. Preserve the published author order.
+          - name: year
+            label: Year
+            type: number
+            required: true
+          - name: entry_type
+            label: Publication type
+            type: select
+            default: article
+            options: &id001
+              values:
+                - article
+                - inproceedings
+                - book
+                - incollection
+                - phdthesis
+                - mastersthesis
+                - techreport
+                - unpublished
+                - misc
+          - name: journal
+            label: Journal / venue
+            type: string
+          - name: booktitle
+            label: Book / conference title
+            type: string
+          - name: publisher
+            label: Publisher
+            type: string
+          - name: volume
+            label: Volume
+            type: string
+          - name: number
+            label: Issue
+            type: string
+          - name: pages
+            label: Pages
+            type: string
+          - name: month
+            label: Month
+            type: string
+          - name: doi
+            label: DOI
+            type: string
+          - name: html
+            label: Webpage URL
+            type: string
+          - name: pdf
+            label: PDF
+            type: file
+            options: &id002
+              media: documents
+          - name: abstract
+            label: Abstract
+            type: text
+          - name: note
+            label: Status / note
+            type: text
+          - name: abbr
+            label: Short venue label
+            type: string
+          - name: selected
+            label: Show among selected publications
+            type: boolean
+            default: false
+          - name: bibtex_show
+            label: Show BibTeX button
+            type: boolean
+            default: true
+          - name: preview
+            label: Thumbnail
+            type: image
+            options: &id003
+              media: publication-images
+          - name: code
+            label: Code URL
+            type: string
+          - name: website
+            label: Project website URL
+            type: string
+          - name: slides
+            label: Slides
+            type: file
+            options: &id004
+              media: documents
+          - name: supp
+            label: Supplement
+            type: file
+            options: &id005
+              media: documents
+          - name: poster
+            label: Poster
+            type: file
+            options: &id006
+              media: documents
+          - name: video
+            label: Video URL
+            type: string
+          - name: arxiv
+            label: arXiv ID
+            type: string
+          - name: citation_key
+            label: Citation key
+            type: string
+            description: Optional for new entries. Keep existing keys unchanged when citing papers in blog posts.
+          - name: draft
+            label: Hide from the website
+            type: boolean
+            default: false
+      - name: working-papers
+        label: Working Papers
+        type: file
+        path: _data/working_papers.yml
+        operations:
+          create: false
+          delete: false
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: author
+            label: Authors
+            type: string
+            required: true
+            description: Separate authors with " and ", e.g. Smith, Jane and Wang, Li. Preserve the published author order.
+          - name: year
+            label: Year
+            type: number
+            required: true
+          - name: entry_type
+            label: Publication type
+            type: select
+            default: unpublished
+            options: *id001
+          - name: month
+            label: Month
+            type: string
+          - name: doi
+            label: DOI
+            type: string
+          - name: html
+            label: Webpage URL
+            type: string
+          - name: pdf
+            label: PDF
+            type: file
+            options: *id002
+          - name: abstract
+            label: Abstract
+            type: text
+          - name: note
+            label: Manuscript status
+            type: text
+            description: "For example: In preparation, Submitted, Under review, or Revise and resubmit. This is shown
+              below the authors."
+          - name: abbr
+            label: Short venue label
+            type: string
+          - name: bibtex_show
+            label: Show BibTeX button
+            type: boolean
+            default: true
+          - name: preview
+            label: Thumbnail
+            type: image
+            options: *id003
+          - name: code
+            label: Code URL
+            type: string
+          - name: website
+            label: Project website URL
+            type: string
+          - name: slides
+            label: Slides
+            type: file
+            options: *id004
+          - name: supp
+            label: Supplement
+            type: file
+            options: *id005
+          - name: poster
+            label: Poster
+            type: file
+            options: *id006
+          - name: video
+            label: Video URL
+            type: string
+          - name: arxiv
+            label: arXiv ID
+            type: string
+          - name: citation_key
+            label: Citation key
+            type: string
+            description: Optional for new entries. Keep existing keys unchanged when citing papers in blog posts.
+          - name: draft
+            label: Hide from the website
+            type: boolean
+            default: false
+  - name: pages
+    label: Website pages
+    type: group
+    items:
+      - name: about
+        label: About / Home
+        type: file
+        path: _pages/about.md
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Navigation label
+            type: string
+          - name: subtitle
+            label: Subtitle (HTML allowed)
+            type: text
+          - name: profile
+            label: Profile
+            type: object
+            fields:
+              - name: align
+                label: Image position
+                type: select
+                options:
+                  values:
+                    - left
+                    - right
+              - name: image
+                label: Profile photo
+                type: image
+                options:
+                  media: images
+              - name: image_circular
+                label: Circular photo
+                type: boolean
+              - name: more_info
+                label: Address / contact details (HTML)
+                type: code
+                options:
+                  format: html
+          - name: selected_papers
+            label: Show selected publications
+            type: boolean
+          - name: social
+            label: Show social links
+            type: boolean
+          - name: announcements
+            label: News on home page
+            type: object
+            fields:
+              - name: enabled
+                label: Show news
+                type: boolean
+              - name: scrollable
+                label: Scrollable
+                type: boolean
+              - name: limit
+                label: Number of entries
+                type: number
+          - name: latest_posts
+            label: Blog on home page
+            type: object
+            fields:
+              - name: enabled
+                label: Show latest posts
+                type: boolean
+              - name: scrollable
+                label: Scrollable
+                type: boolean
+              - name: limit
+                label: Number of entries
+                type: number
+          - &id007
+            name: body
+            label: Content (Markdown and Liquid)
+            type: code
+            options:
+              format: markdown
+      - name: publications-page
+        label: Publications page
+        type: file
+        path: _pages/publications.md
+        operations:
+          create: false
+          delete: false
+        fields: &id008
+          - &id009
+            name: title
+            label: Page title
+            type: string
+            required: true
+          - &id010
+            name: description
+            label: Description
+            type: text
+          - &id011
+            name: nav
+            label: Show in navigation
+            type: boolean
+          - &id012
+            name: nav_order
+            label: Navigation order
+            type: number
+          - *id007
+      - name: working-papers-page
+        label: Working Papers page
+        type: file
+        path: _pages/working-papers.md
+        operations:
+          create: false
+          delete: false
+        fields: *id008
+      - name: projects-page
+        label: Projects page
+        type: file
+        path: _pages/projects.md
+        operations:
+          create: false
+          delete: false
+        fields: *id008
+      - name: teaching-page
+        label: Teaching page
+        type: file
+        path: _pages/teaching.md
+        operations:
+          create: false
+          delete: false
+        fields: *id008
+      - name: cv-page
+        label: CV page
+        type: file
+        path: _pages/cv.md
+        operations:
+          create: false
+          delete: false
+        fields:
+          - *id009
+          - *id010
+          - *id011
+          - *id012
+          - *id007
+          - name: cv_pdf
+            label: CV PDF
+            type: file
+            options:
+              media: documents
+          - name: cv_format
+            label: CV format
+            type: select
+            options:
+              values:
+                - rendercv
+                - jsonresume
+      - name: people-page
+        label: People page
+        type: file
+        path: _pages/profiles.md
+        operations:
+          create: false
+          delete: false
+        format: code
+      - name: navigation
+        label: Submenus
+        type: file
+        path: _pages/dropdown.md
+        operations:
+          create: false
+          delete: false
+        format: code
+  - name: writing
+    label: Posts and projects
+    type: group
+    items:
+      - name: news
+        label: News
+        type: collection
+        path: _news
+        format: yaml-frontmatter
+        filename: "{year}-{month}-{day}-{primary}.md"
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: layout
+            label: Layout
+            type: string
+            hidden: true
+            default: post
+          - name: inline
+            label: Show full text on home page
+            type: boolean
+            default: true
+          - name: related_posts
+            label: Show related posts
+            type: boolean
+            default: false
+          - *id007
+      - name: posts
+        label: Blog posts
+        type: collection
+        path: _posts
+        format: yaml-frontmatter
+        filename: "{year}-{month}-{day}-{primary}.md"
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: layout
+            label: Layout
+            type: select
+            default: post
+            options:
+              values:
+                - post
+                - distill
+          - name: description
+            label: Summary
+            type: text
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: categories
+            label: Categories
+            type: string
+            list: true
+          - name: thumbnail
+            label: Thumbnail
+            type: image
+            options:
+              media: images
+          - name: featured
+            label: Featured
+            type: boolean
+            default: false
+          - name: related_posts
+            label: Show related posts
+            type: boolean
+            default: true
+          - *id007
+      - name: projects
+        label: Projects
+        type: collection
+        path: _projects
+        format: yaml-frontmatter
+        filename: "{primary}.md"
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Summary
+            type: text
+          - name: layout
+            label: Layout
+            type: string
+            hidden: true
+            default: page
+          - name: img
+            label: Image
+            type: image
+            options:
+              media: images
+          - name: importance
+            label: Sort order
+            type: number
+            default: 10
+          - name: category
+            label: Category
+            type: string
+            default: work
+          - name: redirect
+            label: External URL (optional)
+            type: string
+          - *id007
+      - name: teachings
+        label: Teaching
+        type: collection
+        path: _teachings
+        format: yaml-frontmatter
+        filename: "{primary}.md"
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Summary
+            type: text
+          - name: layout
+            label: Layout
+            type: string
+            hidden: true
+            default: course
+          - name: year
+            label: Year
+            type: number
+          - name: term
+            label: Term
+            type: string
+          - name: instructor
+            label: Instructor
+            type: string
+          - name: location
+            label: Location
+            type: string
+          - name: time
+            label: Time
+            type: string
+          - name: course_id
+            label: Course ID
+            type: string
+          - name: schedule
+            label: Schedule
+            type: object
+            list: true
+            fields:
+              - name: week
+                label: Week
+                type: number
+              - name: date
+                label: Date
+                type: string
+              - name: topic
+                label: Topic
+                type: string
+              - name: description
+                label: Description
+                type: text
+              - name: materials
+                label: Materials
+                type: object
+                list: true
+                fields:
+                  - name: name
+                    label: Name
+                    type: string
+                  - name: url
+                    label: URL
+                    type: string
+          - *id007
+      - name: books
+        label: Bookshelf
+        type: collection
+        path: _books
+        format: yaml-frontmatter
+        filename: "{primary}.md"
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: author
+            label: Author
+            type: string
+          - name: year
+            label: Publication year
+            type: number
+          - name: cover
+            label: Cover image
+            type: image
+            options:
+              media: images
+          - name: layout
+            label: Layout
+            type: string
+            hidden: true
+            default: book-review
+          - *id007
+  - name: settings
+    label: Settings and CV
+    type: group
+    items:
+      - name: site-settings
+        label: Website settings
+        type: file
+        path: _config.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Website title
+            type: string
+            description: Use "blank" to display the name below.
+          - name: first_name
+            label: First name
+            type: string
+          - name: middle_name
+            label: Middle name
+            type: string
+          - name: last_name
+            label: Last name
+            type: string
+          - name: description
+            label: Site description
+            type: text
+          - name: keywords
+            label: Keywords
+            type: string
+          - name: contact_note
+            label: Contact note
+            type: text
+          - name: footer_text
+            label: Footer (HTML allowed)
+            type: text
+          - name: lang
+            label: Language
+            type: string
+          - name: icon
+            label: Favicon emoji
+            type: string
+          - name: blog_name
+            label: Blog title
+            type: string
+          - name: blog_description
+            label: Blog description
+            type: string
+          - name: enable_darkmode
+            label: Enable dark mode
+            type: boolean
+          - name: search_enabled
+            label: Enable search
+            type: boolean
+          - name: scholar
+            label: Highlight your author name
+            type: object
+            fields:
+              - name: first_name
+                label: First-name variants
+                type: string
+                list: true
+              - name: last_name
+                label: Last-name variants
+                type: string
+                list: true
+      - name: social-links
+        label: Social links
+        type: file
+        path: _data/socials.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: email
+            label: Email
+            type: string
+          - name: github_username
+            label: GitHub username
+            type: string
+          - name: scholar_userid
+            label: Google Scholar user ID
+            type: string
+          - name: orcid_id
+            label: ORCID
+            type: string
+          - name: linkedin_username
+            label: LinkedIn username
+            type: string
+          - name: x_username
+            label: X username
+            type: string
+          - name: bluesky_url
+            label: Bluesky URL
+            type: string
+          - name: cv_pdf
+            label: CV PDF
+            type: file
+            options:
+              media: documents
+          - name: rss_icon
+            label: Show RSS
+            type: boolean
+      - name: repositories
+        label: GitHub repositories
+        type: file
+        path: _data/repositories.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: github_users
+            label: GitHub users
+            type: string
+            list: true
+          - name: github_repos
+            label: Repositories (owner/name)
+            type: string
+            list: true
+          - name: repo_description_lines_max
+            label: Description lines
+            type: number
+      - name: cv-data
+        label: CV data (RenderCV YAML)
+        type: file
+        path: _data/cv.yml
+        operations:
+          create: false
+          delete: false
+        format: code
+      - name: json-resume
+        label: CV data (JSON Resume)
+        type: file
+        path: assets/json/resume.json
+        operations:
+          create: false
+          delete: false
+        format: code
+      - name: coauthors
+        label: Coauthor links
+        type: file
+        path: _data/coauthors.yml
+        operations:
+          create: false
+          delete: false
+        format: code
+      - name: venues
+        label: Venue labels
+        type: file
+        path: _data/venues.yml
+        operations:
+          create: false
+          delete: false
+        format: code
