@@ -8,6 +8,9 @@ on:
       - v1.0-dev
     paths:
       - "_config.yml"
+      - ".pages.yml"
+      - "_plugins/**"
+      - "test/cms_bibliography_test.rb"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
@@ -24,6 +27,9 @@ on:
       - v1.0-dev
     paths:
       - "_config.yml"
+      - ".pages.yml"
+      - "_plugins/**"
+      - "test/cms_bibliography_test.rb"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
@@ -36,7 +42,7 @@ on:
 
 jobs:
   upgrade-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
@@ -46,6 +52,9 @@ jobs:
         with:
           ruby-version: "3.3.5"
           bundler-cache: true
+
+      - name: Check CMS paper conversion
+        run: bundle exec ruby test/cms_bibliography_test.rb
 
       - name: Run upgrade audit 🧪
         run: bundle exec al-folio upgrade audit
