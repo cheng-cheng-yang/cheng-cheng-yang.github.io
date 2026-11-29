@@ -5,25 +5,43 @@ import sys
 import yaml
 from datetime import datetime
 from scholarly import scholarly
+from urllib.parse import parse_qs, urlparse
 
 
 def load_scholar_user_id() -> str:
-    """Load the Google Scholar user ID from the configuration file."""
-    config_file = "_data/socials.yml"
+    """Read the enabled Scholar profile from the CMS-managed social links."""
+    config_file = "_data/social_links.yml"
     if not os.path.exists(config_file):
-        print(
-            f"Configuration file {config_file} not found. Please ensure the file exists and contains your Google Scholar user ID."
-        )
-        sys.exit(1)
+        config_file = "_data/socials.yml"
+    if not os.path.exists(config_file):
+        print("No social links are configured. Skipping Google Scholar citations.")
+        sys.exit(0)
     try:
-        with open(config_file, "r") as f:
+        with open(config_file, "r", encoding="utf-8") as f:
             config = yaml.safe_load(f)
-        scholar_user_id = config.get("scholar_userid")
+
+        if config_file.endswith("social_links.yml"):
+            if config is not None and not isinstance(config, list):
+                print(f"Expected a list of social links in {config_file}.")
+                sys.exit(1)
+            scholar_user_id = None
+            for link in config or []:
+                if not isinstance(link, dict):
+                    continue
+                if link.get("platform") != "google_scholar" or link.get("enabled", True) is False:
+                    continue
+                values = parse_qs(urlparse(str(link.get("url", ""))).query).get("user", [])
+                if values and values[0].strip():
+                    scholar_user_id = values[0].strip()
+                    break
+        else:
+            scholar_user_id = (config or {}).get("scholar_userid")
+
         if not scholar_user_id:
             print(
-                "No 'scholar_userid' found in the configuration file. Please add 'scholar_userid' to _data/socials.yml."
+                "No enabled Google Scholar profile with a user ID is configured. Skipping citations."
             )
-            sys.exit(1)
+            sys.exit(0)
         return scholar_user_id
     except yaml.YAMLError as e:
         print(

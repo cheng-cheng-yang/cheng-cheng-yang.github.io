@@ -1,0 +1,16 @@
+- platform: email
+  label: Email
+  url: mailto:yangcheng918@foxmail.com
+  enabled: true
+- platform: orcid
+  label: ORCID
+  url: https://orcid.org/0009-0002-1650-7239
+  enabled: true
+- platform: linkedin
+  label: LinkedIn
+  url: https://www.linkedin.com/in/yangchengcheng4525
+  enabled: true
+- platform: google_scholar
+  label: Google Scholar
+  url: https://scholar.google.com/citations?user=Lhccq34AAAAJ
+  enabled: true

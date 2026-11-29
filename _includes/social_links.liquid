@@ -1,0 +1,10 @@
+{% for social in site.data.visible_social_links %}
+  {% assign url = social.url %}
+  {% assign first_character = url | slice: 0 %}
+  {% if first_character == '/' %}
+    {% assign url = url | relative_url %}
+  {% endif %}
+  <a href="{{ url | escape }}" title="{{ social.label | escape }}" aria-label="{{ social.label | escape }}" rel="me noopener noreferrer">
+    <i class="{{ social.icon }}" aria-hidden="true"></i>
+  </a>
+{% endfor %}

@@ -22,7 +22,7 @@ Publications 与 Working Papers 独立管理；模板演示文章、虚构人物
 | 已发表论文                         | Research outputs → Publications    |
 | 工作论文、预印本、在审论文         | Research outputs → Working Papers  |
 | 新闻、博客、项目、课程             | Posts and projects 中对应栏目      |
-| 电子邮箱和社交账号                 | Settings and CV → Social links     |
+| 电子邮箱和社交账号                 | Social Links                       |
 | 简历正文                           | Settings and CV → CV Data          |
 | 下载版简历                         | Website pages → CV page → CV PDF   |
 | 图片、论文 PDF                     | 对应字段中的上传选择器或 Media     |
@@ -63,3 +63,16 @@ bundle exec jekyll serve
 
 发布后仍可继续修改主题和功能。不要直接修改忽略的生成文件
 `_bibliography/cms_publications.bib` 或 `_bibliography/working_papers.bib`。
+
+## 主页底部社交图标
+
+在 Pages CMS 左侧直接打开 **Social Links**。每一条记录控制一个图标：
+
+- **Show This Icon**：显示开关，关闭后保留记录和链接。
+- **Icon**：选择 Email、ORCID、LinkedIn、Google Scholar、GitHub 等图标。
+- **Display Name**：鼠标悬停及无障碍显示名称，可留空使用默认名称。
+- **Full Link**：粘贴完整链接；邮箱也可以直接填写邮件地址。
+
+可新增、删除和调整记录顺序，保存后自动发布。主页目前显示 Email、ORCID、LinkedIn 和 Google Scholar；CV 图标已移除，CV 页面上的下载链接独立管理。
+
+社交信息的唯一编辑来源为 `_data/social_links.yml`；网站搜索和学术资料兼容信息会根据启用的记录同步。

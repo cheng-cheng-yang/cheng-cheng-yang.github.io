@@ -11,6 +11,7 @@ on:
       - ".pages.yml"
       - "_plugins/**"
       - "test/cms_bibliography_test.rb"
+      - "test/social_links_test.rb"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
@@ -30,6 +31,7 @@ on:
       - ".pages.yml"
       - "_plugins/**"
       - "test/cms_bibliography_test.rb"
+      - "test/social_links_test.rb"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
@@ -55,6 +57,9 @@ jobs:
 
       - name: Check CMS paper conversion
         run: bundle exec ruby test/cms_bibliography_test.rb
+
+      - name: Check social icon visibility and links
+        run: bundle exec ruby test/social_links_test.rb
 
       - name: Run upgrade audit 🧪
         run: bundle exec al-folio upgrade audit

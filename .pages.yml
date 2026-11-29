@@ -258,6 +258,56 @@ content:
             label: Hide from the website
             type: boolean
             default: false
+  - name: social-links
+    label: Social Links
+    type: file
+    path: _data/social_links.yml
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: enabled
+        label: Show This Icon
+        type: boolean
+        default: true
+      - name: platform
+        label: Icon
+        type: select
+        required: true
+        default: website
+        options:
+          values:
+            - value: email
+              label: Email
+            - value: orcid
+              label: ORCID
+            - value: linkedin
+              label: LinkedIn
+            - value: google_scholar
+              label: Google Scholar
+            - value: github
+              label: GitHub
+            - value: researchgate
+              label: ResearchGate
+            - value: x
+              label: X
+            - value: bluesky
+              label: Bluesky
+            - value: website
+              label: Website
+            - value: cv
+              label: CV
+      - name: label
+        label: Display Name
+        type: string
+        description: Optional accessible name and hover text; the icon name is used if left empty.
+      - name: url
+        label: Full Link
+        type: string
+        required: true
+        description: Paste the complete https:// link. For email use mailto:address@example.com or the email address.
+          A local PDF can use /assets/pdf/filename.pdf.
   - name: pages
     label: Website pages
     type: group
@@ -653,43 +703,6 @@ content:
                 label: Last-name variants
                 type: string
                 list: true
-      - name: social-links
-        label: Social links
-        type: file
-        path: _data/socials.yml
-        operations:
-          create: false
-          delete: false
-        fields:
-          - name: email
-            label: Email
-            type: string
-          - name: github_username
-            label: GitHub username
-            type: string
-          - name: scholar_userid
-            label: Google Scholar user ID
-            type: string
-          - name: orcid_id
-            label: ORCID
-            type: string
-          - name: linkedin_username
-            label: LinkedIn username
-            type: string
-          - name: x_username
-            label: X username
-            type: string
-          - name: bluesky_url
-            label: Bluesky URL
-            type: string
-          - name: cv_pdf
-            label: CV PDF
-            type: file
-            options:
-              media: documents
-          - name: rss_icon
-            label: Show RSS
-            type: boolean
       - name: cv-data
         label: CV Data
         type: file
