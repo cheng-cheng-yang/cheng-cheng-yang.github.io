@@ -5,13 +5,13 @@ Publications 与 Working Papers 独立管理；模板演示文章、虚构人物
 
 ## 首次启用
 
-1. 仓库为 `ctime918/ctime918.github.io`，默认分支为 `main`。
+1. 仓库为 `cheng-cheng-yang/cheng-cheng-yang.github.io`，默认分支为 `main`。
 2. 在 GitHub 仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
 3. 在 **Actions → Deploy site** 查看构建。必要时点击 **Run workflow**。
-4. 用 `ctime918` 登录 <https://app.pagescms.org/>，安装 Pages CMS GitHub App，仅授权这个网站仓库即可。
-5. 在 Pages CMS 打开 `ctime918.github.io`，选择 `main`。根目录 `.pages.yml` 会配置编辑界面。
+4. 用 `cheng-cheng-yang` 登录 <https://app.pagescms.org/>，安装 Pages CMS GitHub App，仅授权这个网站仓库即可。
+5. 在 Pages CMS 打开 `cheng-cheng-yang.github.io`，选择 `main`。根目录 `.pages.yml` 会配置编辑界面。
 
-网站地址：<https://ctime918.github.io/>。
+网站地址：<https://cheng-cheng-yang.github.io/>。
 
 ## 编辑位置
 

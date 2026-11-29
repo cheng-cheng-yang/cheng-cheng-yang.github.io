@@ -24,7 +24,7 @@ jobs:
       - name: Audit the published website
         run: |
           mkdir -p lighthouse-results
-          lighthouse https://ctime918.github.io/ \
+          lighthouse https://cheng-cheng-yang.github.io/ \
             --chrome-flags="--headless --no-sandbox" \
             --only-categories=performance,accessibility,best-practices,seo \
             --output=html --output=json \

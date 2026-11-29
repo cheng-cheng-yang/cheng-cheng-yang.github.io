@@ -1,8 +1,8 @@
-# ctime918.github.io
+# cheng-cheng-yang.github.io
 
 Academic website based on [al-folio](https://github.com/alshedivat/al-folio), with a separate Working Papers page and Pages CMS editing.
 
-- Website: <https://ctime918.github.io/>
+- Website: <https://cheng-cheng-yang.github.io/>
 - Editor: <https://app.pagescms.org/>
 - [中文使用说明](CMS_GUIDE_zh.md)
 - [al-folio documentation](docs/README.md)
@@ -12,7 +12,7 @@ Content and the portrait are based on Chengcheng Yang’s November 2026 CV. Temp
 ## Setup
 
 1. In **Settings → Pages**, select **GitHub Actions** as the source.
-2. Sign in to Pages CMS as `ctime918`, authorize this repository, and open the `main` branch.
+2. Sign in to Pages CMS as `cheng-cheng-yang`, authorize this repository, and open the `main` branch.
 3. Edit **Research outputs → Publications** or **Working Papers**, then save. Each save triggers a new deployment.
 
 The two paper lists are stored in `_data/publications.yml` and `_data/working_papers.yml`. A site plugin generates bibliography files at build time and uses the original al-folio publication renderer.
