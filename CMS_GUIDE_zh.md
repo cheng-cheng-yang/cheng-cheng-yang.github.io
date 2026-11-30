@@ -33,7 +33,7 @@ Publications 和 Working Papers 分别保存为两个文件中的可增删列表
 
 ## 论文填写规则
 
-- `Authors` 用 `and` 分隔，例如 `Smith, Jane and Wang, Li`。
+- `Authors` 用 `and` 分隔，例如 `He, J. and Yang, Chengcheng`，保持原有作者顺序。网页统一按 APA 的作者格式显示其他作者（姓氏, 名字首字母）；Chengcheng Yang 始终显示全名。其他作者填入全名时，也会自动转为首字母。
 - 新记录只需填写标题、作者、年份；其他字段可按需填写。
 - Working Papers 的 `Manuscript status` 可填写 `Under review`、`Revise and resubmit` 等。
 - `Hide from the website` 可隐藏尚未准备公开的记录。

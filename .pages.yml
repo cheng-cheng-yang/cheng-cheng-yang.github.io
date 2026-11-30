@@ -58,7 +58,7 @@ content:
             label: Authors
             type: string
             required: true
-            description: Separate authors with " and ", e.g. Smith, Jane and Wang, Li. Preserve the published author order.
+            description: Separate authors with " and ", e.g. He, J. and Yang, Chengcheng. Preserve author order. Chengcheng Yang displays in full; other authors display as Surname, Initials.
           - name: year
             label: Year
             type: number
@@ -184,7 +184,7 @@ content:
             label: Authors
             type: string
             required: true
-            description: Separate authors with " and ", e.g. Smith, Jane and Wang, Li. Preserve the published author order.
+            description: Separate authors with " and ", e.g. He, J. and Yang, Chengcheng. Preserve author order. Chengcheng Yang displays in full; other authors display as Surname, Initials.
           - name: year
             label: Year
             type: number

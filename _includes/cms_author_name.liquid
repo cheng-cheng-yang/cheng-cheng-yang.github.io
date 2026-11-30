@@ -1,0 +1,24 @@
+{%- assign cms_author = include.author -%}
+{%- assign cms_author_surname = cms_author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+{%- assign cms_author_given = cms_author.first | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+{%- assign cms_author_markers = cms_author.last | append: cms_author.first | regex_replace: '[^*∗†‡§¶‖&^]', '' -%}
+{%- if site.scholar.last_name contains cms_author_surname and site.scholar.first_name contains cms_author_given -%}
+  {%- assign cms_full_name = site.first_name | append: ' ' | append: site.last_name -%}
+  {{- cms_full_name | escape -}}
+{%- else -%}
+  {%- assign cms_author_initials = '' -%}
+  {%- assign cms_given_parts = cms_author_given | split: ' ' -%}
+  {%- for cms_given_part in cms_given_parts -%}
+    {%- assign cms_hyphen_parts = cms_given_part | split: '-' -%}
+    {%- for cms_hyphen_part in cms_hyphen_parts -%}
+      {%- assign cms_initial = cms_hyphen_part | slice: 0, 1 | upcase -%}
+      {%- unless forloop.first -%}{%- assign cms_author_initials = cms_author_initials | append: '-' -%}{%- endunless -%}
+      {%- assign cms_author_initials = cms_author_initials | append: cms_initial | append: '.' -%}
+    {%- endfor -%}
+    {%- assign cms_author_initials = cms_author_initials | append: ' ' -%}
+  {%- endfor -%}
+  {{- cms_author_surname | escape }}, {{ cms_author_initials | strip | escape -}}
+{%- endif -%}
+{%- if cms_author_markers != empty -%}
+  <sup>{{ cms_author_markers | escape }}</sup>
+{%- endif -%}
