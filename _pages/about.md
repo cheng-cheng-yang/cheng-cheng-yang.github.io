@@ -9,7 +9,7 @@ profile:
   align: right
   image: /assets/img/Weixin Image_20250320191945.jpg
   image_circular: false
-  more_info: <p>Visiting Research Fellow</p><p>Groningen, the Netherlands</p>
+  more_info: ""
 selected_papers: true
 social: true
 announcements:
