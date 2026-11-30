@@ -8,7 +8,7 @@ subtitle: >-
 profile:
   align: right
   image: /assets/img/chengcheng-yang.jpg
-  image_circular: true
+  image_circular: false
   more_info: ""
 selected_papers: true
 social: true
