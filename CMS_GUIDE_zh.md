@@ -42,6 +42,23 @@ Publications 和 Working Papers 分别保存为两个文件中的可增删列表
 - `Citation key` 可留空自动生成。在博客中引用论文时请使用对应的键。
 - Blog 和 News 目前为空，可以直接添加普通 Markdown 记录。
 
+## 更新头像与圆形显示
+
+1. 打开 **Website pages → About / Home → Profile**。
+2. 在 **Profile photo** 上传或选择新照片。同名覆盖和选择新文件名都支持；上传后请确认字段中选中了这张照片。
+3. 勾选 **Circular photo** 时，照片以正圆形裁剪显示；取消勾选则按原比例显示。上传的原图会保留。
+4. 点击保存，在 GitHub **Actions → Deploy site** 等待本次发布完成，再打开网站查看。
+
+原图和各尺寸 WebP 缩略图会自动使用同一个内容版本号。同名替换照片时，浏览器会请求新版本，无需手动修改文件名或清理缓存。
+
+## 保存后出现 GitHub 检查提示
+
+Pages CMS 会自行调整 YAML 换行、引号和 Markdown 空行。这些日常保存不再受到代码排版检查的限制。
+首页、论文列表、社交图标、项目、教学、新闻、博客和设置都可以继续在 CMS 中编辑。
+
+发布时仍会检查实际内容：YAML 是否有效、必填项是否存在、复选框是否正确、选中的图片或 PDF 是否已上传。
+若发布失败，打开 **Deploy site → Check Pages CMS configuration**，提示会注明具体栏目、字段和需要重新选择的文件。
+
 ## 技术说明
 
 - `.pages.yml`：后台表单与媒体库配置；合并保存会保留未显示的模板设置。
@@ -49,7 +66,9 @@ Publications 和 Working Papers 分别保存为两个文件中的可增删列表
 - `_plugins/cms_bibliography.rb`：构建时生成 BibTeX，继续使用原版 al-folio 的论文卡片、摘要按钮和按年分组。
 - `_pages/working-papers.md`：独立页面，与 Publications 平级。
 - `.github/workflows/deploy.yml`：每次向 `main` 保存内容后构建并发布 GitHub Pages。
-- 原模板的其他工作流（包括 CodeQL 安全检查）保持不变。
+- Prettier 继续检查代码、模板和开发文档；CMS 管理的内容由发布流程验证，不要求用户手动排版。
+- 头像和图片通过 `_includes/figure.liquid`、`_plugins/cms_images.rb` 支持圆形裁剪和响应式图片的同名更新。
+- CodeQL 等原有代码检查继续保留。
 - 根目录的 `.pages.yml` 和本说明不会出现在公开网站中。
 
 本地构建需要 Ruby 3.3.5 和 Node.js：

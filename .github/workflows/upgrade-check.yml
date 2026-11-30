@@ -12,6 +12,10 @@ on:
       - "_plugins/**"
       - "test/cms_bibliography_test.rb"
       - "test/social_links_test.rb"
+      - "test/cms_images_test.rb"
+      - "_includes/**"
+      - "_layouts/**"
+      - ".al-folio-overrides.yml"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
@@ -32,6 +36,10 @@ on:
       - "_plugins/**"
       - "test/cms_bibliography_test.rb"
       - "test/social_links_test.rb"
+      - "test/cms_images_test.rb"
+      - "_includes/**"
+      - "_layouts/**"
+      - ".al-folio-overrides.yml"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
@@ -60,6 +68,12 @@ jobs:
 
       - name: Check social icon visibility and links
         run: bundle exec ruby test/social_links_test.rb
+
+      - name: Check image replacement and circular display
+        run: bundle exec ruby test/cms_images_test.rb
+
+      - name: Check site template overrides
+        run: bundle exec al-folio upgrade overrides audit
 
       - name: Run upgrade audit 🧪
         run: bundle exec al-folio upgrade audit

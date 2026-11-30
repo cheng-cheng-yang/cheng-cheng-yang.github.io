@@ -43,6 +43,8 @@ jobs:
           python -m pip install nbconvert PyYAML
       - name: Check Pages CMS configuration
         run: python bin/check_cms_config.py
+      - name: Test CMS content updates
+        run: python -m unittest discover -s test -p cms_content_test.py
       - name: Build al-folio website
         env:
           JEKYLL_ENV: production
