@@ -20,5 +20,5 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/bib.liquid
     upstream_sha256: f3c547969ef76219ca1eb21df09dce5a3daf32a1f491b1586f68e3213fa35f53
-    local_sha256: a8a325863f3ee60ff43903fdf4319ae7e9fa1836fda0b57cc04cdab82fccabd4
+    local_sha256: d1fd5c64ff855025dd0e3430e163624d277c2df3ad40675943f74915fa02b2b4
     acknowledged_at: "2026-11-30"

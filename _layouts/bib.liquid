@@ -97,11 +97,7 @@
         {%- capture author_display_name -%}{% include cms_author_name.liquid author=author %}{%- endcapture -%}
         {%- unless forloop.first -%}
           {%- if forloop.last and author_array_limit == author_array_size -%}
-            {%- if forloop.length == 2 -%}
-              {%- assign author_separator = ' &amp; ' -%}
-            {%- else -%}
-              {%- assign author_separator = ', &amp; ' -%}
-            {%- endif -%}
+            {%- assign author_separator = ', &amp; ' -%}
           {%- else -%}
             {%- assign author_separator = ', ' -%}
           {%- endif -%}
