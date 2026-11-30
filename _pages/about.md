@@ -34,6 +34,7 @@ My research increasingly brings anthropology into conversation with political ec
 I enjoy thinking about big social questions through the seemingly ordinary things people do every day. I'm also quite happy to follow my curiosity into new research areas.
 
 ## Research Interests
+
 - Anthropology of Development and Political Economy
 - Cultural Heritage, Memory and Authenticity
 - Digital Platforms and Social Reproduction
