@@ -67,6 +67,7 @@ Pages CMS 会自行调整 YAML 换行、引号和 Markdown 空行。这些日常
 - `_pages/working-papers.md`：独立页面，与 Publications 平级。
 - `.github/workflows/deploy.yml`：每次向 `main` 保存内容后构建并发布 GitHub Pages。
 - Prettier 继续检查代码、模板和开发文档；CMS 管理的内容由发布流程验证，不要求用户手动排版。
+- CMS 回归检查使用独立的固定样例，不读取网站当前正文或头像设置作为测试数据；Circular 只需在后台开启或关闭。
 - 头像和图片通过 `_includes/figure.liquid`、`_plugins/cms_images.rb` 支持圆形裁剪和响应式图片的同名更新。
 - CodeQL 等原有代码检查继续保留。
 - 根目录的 `.pages.yml` 和本说明不会出现在公开网站中。

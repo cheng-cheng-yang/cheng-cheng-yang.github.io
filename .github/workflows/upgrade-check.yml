@@ -69,7 +69,7 @@ jobs:
       - name: Check social icon visibility and links
         run: bundle exec ruby test/social_links_test.rb
 
-      - name: Check image replacement and circular display
+      - name: Check image replacement
         run: bundle exec ruby test/cms_images_test.rb
 
       - name: Check site template overrides

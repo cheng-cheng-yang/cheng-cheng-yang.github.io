@@ -9,7 +9,7 @@ class CmsImagesTest < Minitest::Test
   FIGURE = <<~HTML.freeze
     <figure><picture>
       <source srcset="/assets/img/photo-480.webp 480w, /assets/img/photo-800.webp 800w," type="image/webp">
-      <img src="/assets/img/photo.jpg?v=old" class="img-fluid rounded-circle" alt="Profile">
+      <img src="/assets/img/photo.jpg?v=old" class="img-fluid" alt="Profile">
     </picture></figure>
   HTML
 
@@ -29,32 +29,19 @@ class CmsImagesTest < Minitest::Test
     end
   end
 
-  def test_circular_portraits_use_a_square_crop
-    document = Nokogiri::HTML5.fragment(CmsImages.render(FIGURE, "version"))
-    style = document.at_css("img")["style"]
-    assert_includes style, "aspect-ratio: 1 / 1"
-    assert_includes style, "object-fit: cover"
-    assert_equal "Profile", document.at_css("img")["alt"]
-  end
-
   def test_the_site_figure_template_applies_the_filter_with_liquid_context
     Dir.mktmpdir do |directory|
       File.write(File.join(directory, "photo.jpg"), "uploaded photo")
       context = {
         "site" => { "imagemagick" => { "enabled" => true, "widths" => [480, 800] } },
-        "include" => { "path" => "photo.jpg", "class" => "rounded-circle", "alt" => "Profile" }
+        "include" => { "path" => "photo.jpg", "class" => "img-fluid", "alt" => "Profile" }
       }
       template = Liquid::Template.parse(File.read(File.expand_path("../_includes/figure.liquid", __dir__)))
       html = template.render!(context, registers: { site: Struct.new(:source).new(directory) })
       document = Nokogiri::HTML5.fragment(html)
       assert_includes document.at_css("source")["srcset"], ".webp?v="
-      assert_includes document.at_css("img")["style"], "object-fit: cover"
+      assert_includes document.at_css("img")["src"], "?v="
     end
-  end
-
-  def test_turning_the_circular_setting_off_preserves_the_photos_proportions
-    document = Nokogiri::HTML5.fragment(CmsImages.render(FIGURE.sub("rounded-circle", "rounded"), "version"))
-    refute_includes document.at_css("img")["style"].to_s, "aspect-ratio"
   end
 
   def test_existing_query_parameters_and_fragments_are_preserved

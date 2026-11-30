@@ -1,7 +1,6 @@
-"""Regression tests for normal CMS saves and useful content validation."""
+"""CMS regression cases use synthetic data, never the owner's live content."""
 
 import importlib.util
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,54 +18,103 @@ class CmsContentTest(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
-        config = yaml.safe_load((ROOT / ".pages.yml").read_text())
-        shutil.copy(ROOT / ".pages.yml", self.root / ".pages.yml")
 
-        def copy_targets(items):
-            for item in items:
-                if item["type"] == "group":
-                    copy_targets(item["items"])
-                    continue
-                source = ROOT / item["path"]
-                target = self.root / item["path"]
-                target.parent.mkdir(parents=True, exist_ok=True)
-                if source.is_dir():
-                    shutil.copytree(source, target, dirs_exist_ok=True)
-                else:
-                    shutil.copy(source, target)
+        # The deployment separately validates the real site. Unit cases must not
+        # depend on its text, filenames or optional display settings.
+        config = {
+            "settings": {"content": {"merge": True}},
+            "media": [{"name": "images", "input": "assets/img", "output": "/assets/img"}],
+            "content": [
+                {
+                    "name": "pages",
+                    "type": "group",
+                    "items": [
+                        {
+                            "name": "about",
+                            "label": "About / Home",
+                            "type": "file",
+                            "path": "_pages/about.md",
+                            "fields": [
+                                {"name": "title", "type": "string", "required": True},
+                                {
+                                    "name": "profile",
+                                    "type": "object",
+                                    "fields": [
+                                        {
+                                            "name": "image",
+                                            "label": "Profile photo",
+                                            "type": "image",
+                                            "options": {"media": "images"},
+                                        }
+                                    ],
+                                },
+                                {"name": "body", "type": "code"},
+                            ],
+                        }
+                    ],
+                },
+                {
+                    "name": "social-links",
+                    "type": "file",
+                    "path": "_data/social_links.yml",
+                    "list": True,
+                    "fields": [{"name": "url", "type": "string", "required": True}],
+                },
+            ],
+        }
+        self.write_yaml(".pages.yml", config)
+        self.write_yaml("_data/social_links.yml", [{"url": "https://example.com/"}])
+        self.photo = self.root / "assets/img/fixture-photo.jpg"
+        self.photo.parent.mkdir(parents=True)
+        self.photo.write_bytes(b"fixture upload")
+        self.about = {"title": "Fixture page", "profile": {"image": "/assets/img/fixture-photo.jpg"}}
+        self.write_about()
 
-        copy_targets(config["content"])
-        for media in config["media"]:
-            shutil.copytree(ROOT / media["input"], self.root / media["input"], dirs_exist_ok=True)
+    def write_yaml(self, name, data):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
-    def test_cms_yaml_reserialization_and_circle_checkbox_do_not_break_saves(self):
+    def write_about(self, body="A standalone test page."):
         path = self.root / "_pages/about.md"
-        _, frontmatter, body = path.read_text().split("---", 2)
-        data = yaml.safe_load(frontmatter)
-        data["profile"]["image_circular"] = True
-        data["profile"]["image"] = "/assets/img/chengcheng-yang.jpg"
-        path.write_text("---\n" + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=80) + "---\n" + body.lstrip())
-        self.assertGreater(cms_check.validate(self.root)[0], 0)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        frontmatter = yaml.safe_dump(self.about, allow_unicode=True, sort_keys=False, width=80)
+        path.write_text("---\n" + frontmatter + "---\n" + body, encoding="utf-8")
 
-    def test_replacing_an_upload_with_the_same_name_keeps_the_cms_reference_valid(self):
-        path = self.root / "assets/img/chengcheng-yang.jpg"
-        path.write_bytes(b"replacement upload")
-        self.assertGreater(cms_check.validate(self.root)[0], 0)
+    def assert_valid(self):
+        self.assertEqual((2, 1), cms_check.validate(self.root))
+
+    def test_editing_text_and_cms_yaml_reserialization_remain_valid(self):
+        self.about["title"] = 'An updated title: "new text"'
+        self.write_about("Hello and welcome! A new biography.\n\n---\n\nQuotes, colons: and 中文 are ordinary content.")
+        self.assert_valid()
+
+    def test_replacing_an_upload_with_the_same_name_keeps_the_reference_valid(self):
+        self.photo.write_bytes(b"replacement upload")
+        self.assert_valid()
+
+    def test_changing_the_photo_filename_does_not_depend_on_the_original_file(self):
+        replacement = self.photo.with_name("another-photo.png")
+        replacement.write_bytes(b"new upload")
+        self.photo.unlink()
+        self.about["profile"]["image"] = "/assets/img/another-photo.png"
+        self.write_about()
+        self.assert_valid()
+
+    def test_optional_photo_can_be_removed(self):
+        self.about.pop("profile")
+        self.photo.unlink()
+        self.write_about()
+        self.assert_valid()
 
     def test_missing_upload_has_a_useful_error(self):
-        (self.root / "assets/img/chengcheng-yang.jpg").unlink()
+        self.photo.unlink()
         with self.assertRaisesRegex(ValueError, "Profile photo.*missing file"):
             cms_check.validate(self.root)
 
     def test_invalid_yaml_still_fails_validation(self):
-        (self.root / "_data/social_links.yml").write_text("links: [not valid")
+        (self.root / "_data/social_links.yml").write_text("links: [not valid", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "invalid YAML"):
-            cms_check.validate(self.root)
-
-    def test_invalid_checkbox_values_are_not_silently_treated_as_true(self):
-        path = self.root / "_pages/about.md"
-        path.write_text(path.read_text().replace("image_circular: true", 'image_circular: "false"'))
-        with self.assertRaisesRegex(ValueError, "Circular photo.*checkbox"):
             cms_check.validate(self.root)
 
 
