@@ -1,106 +1,122 @@
-- citation_key: yang2026macauwai
-  entry_type: article
-  title: "Rethinking cultural heritage communities: Insights from the case of Macau’s Wai"
+- title: >-
+    Rethinking cultural heritage communities: Insights from the case of Macau’s
+    Wai
   author: Yang, Chengcheng
   year: 2026
+  entry_type: article
   journal: Review of Culture (International Edition)
   number: "81"
   pages: 105–128
   html: https://www4.icm.gov.mo/bookshop/en/bookdetail/2576
   selected: true
   bibtex_show: true
-- citation_key: yang2026heritagecommunity
-  entry_type: article
-  title: "The making of heritage community: spatial construction, logic of rights, and local practices in contemporary
-    China"
+  citation_key: yang2026macauwai
+  draft: false
+- title: >-
+    The making of heritage community: spatial construction, logic of rights, and
+    local practices in contemporary China
   author: Yang, Chengcheng
   year: 2026
+  entry_type: article
   journal: Asian Anthropology
   month: March
   doi: 10.1080/1683478X.2026.2630605
   note: PhD Dissertation Highlight. Published online 12 March 2026.
   selected: false
   bibtex_show: true
-- citation_key: heyang2026hybridwork
-  entry_type: article
-  title: Does hybrid work decentralize labor markets? Evidence from Spain’s job-home networks
+  citation_key: yang2026heritagecommunity
+  draft: false
+- title: >-
+    Does hybrid work decentralize labor markets? Evidence from Spain’s job-home
+    networks
   author: He, Junyao and Yang*, Chengcheng
   year: 2026
+  entry_type: article
   journal: Applied Spatial Analysis and Policy
   volume: "19"
   pages: Article 271
   doi: 10.1007/s12061-026-10044-9
-  annotation: "* Corresponding author"
   selected: false
   bibtex_show: true
-- citation_key: he2026differentstrokes
-  entry_type: article
-  title: "Different strokes for different folks: Remote work, heterogeneity, and restructuring of relocation networks
-    in the Netherlands"
-  author: He, Junyao and Ballas, D. and Pan, X. and Yang, Chengcheng
+  citation_key: heyang2026hybridwork
+  draft: false
+- title: >-
+    Different strokes for different folks: Remote work, heterogeneity, and
+    restructuring of relocation networks in the Netherlands
+  author: Junyao He, Dimitris Ballas, Xiuxiang Pan, and Chengcheng Yang
   year: 2026
+  entry_type: article
   journal: Applied Geography
   pages: Article 104176
   doi: 10.1016/j.apgeog.2026.104176
   selected: false
   bibtex_show: true
-- citation_key: yang2025teabanquet
-  entry_type: incollection
-  title: Whose Tea Banquet? The Authenticity and Livingness of Jingshan Tea Banquet
+  citation_key: he2026differentstrokes
+  draft: false
+- title: Whose Tea Banquet? The Authenticity and Livingness of Jingshan Tea Banquet
   author: Yang, Chengcheng
   year: 2025
-  booktitle: "Tea as Intangible Cultural Heritage: History and Contemporary Practice in China"
-  pages: 319–346
+  entry_type: incollection
+  booktitle: >-
+    Tea as Intangible Cultural Heritage: History and Contemporary Practice in
+    China
   publisher: New Classic Press
-  address: London, UK
-  isbn: 978-1-917143-77-6
+  pages: 319–346
   selected: true
   bibtex_show: true
-- citation_key: liuyang2025tripartite
-  entry_type: article
-  title: 遗产社区建构的三重性与保护实践的底层逻辑 [The tripartite nature of heritage community construction and the underlying logic
-    of conservation practice]
+  citation_key: yang2025teabanquet
+  draft: false
+- title: >-
+    遗产社区建构的三重性与保护实践的底层逻辑 [The tripartite nature of heritage community
+    construction and the underlying logic of conservation practice]
   author: Liu, Z. and Yang*, Chengcheng
   year: 2025
+  entry_type: article
   journal: 民族学刊 [Journal of Ethnology]
   volume: "16"
   number: "9"
   pages: 110–118+163
   doi: 10.3969/j.issn.1674-9391.2025.09.012
-  annotation: "* Corresponding author"
   selected: true
   bibtex_show: true
-- citation_key: yang2025zwolle
-  entry_type: article
-  title:
-    "城市建筑遗产的差异化更新：从真实性到活态性的平衡策略——基于荷兰兹沃勒市建筑遗产的案例分析 [Differentiated renewal of urban architectural heritage:
-    Balancing authenticity and vitality—A case study of architectural heritage in Zwolle, the Netherlands]"
+  citation_key: liuyang2025tripartite
+  draft: false
+- title: >-
+    城市建筑遗产的差异化更新：从真实性到活态性的平衡策略——基于荷兰兹沃勒市建筑遗产的案例分析 [Differentiated renewal of
+    urban architectural heritage: Balancing authenticity and vitality—A case
+    study of architectural heritage in Zwolle, the Netherlands]
   author: Yang, Chengcheng
   year: 2025
+  entry_type: article
   journal: 中国文化遗产 [China Cultural Heritage]
   number: "2"
   pages: 89–98
   doi: 10.3969/j.issn.1672-7819.2025.02.014
   selected: false
   bibtex_show: true
-- citation_key: yang2025puertea
-  entry_type: article
-  title: "普洱茶的社会生命与意义建构——评《生熟有道：普洱茶的山林、市井和江湖》 [The Social Life and Significance Construction of Pu’er Tea: A Review
-    of Ways of Being Raw and Cooked: The Social Topography of Pu’er Tea]"
+  citation_key: yang2025zwolle
+  draft: false
+- title: >-
+    普洱茶的社会生命与意义建构——评《生熟有道：普洱茶的山林、市井和江湖》 [The Social Life and Significance
+    Construction of Pu’er Tea: A Review of Ways of Being Raw and Cooked: The
+    Social Topography of Pu’er Tea]
   author: Yang, Chengcheng
   year: 2025
+  entry_type: article
   journal: 民间文化论坛 [Folk Culture Forum]
   number: "4"
   doi: 10.16814/j.cnki.1008-7214.2025.04.013
   note: Book review.
   selected: false
   bibtex_show: true
-- citation_key: yang2024thirdspace
-  entry_type: article
-  title: "迈向第三空间：城市更新中遗产社区的情感流变与异质性认同 [Toward the Third Space: Emotional Dynamics and Heterogeneous Identities in
-    Heritage Communities during Urban Renewal]"
+  citation_key: yang2025puertea
+  draft: false
+- title: >-
+    迈向第三空间：城市更新中遗产社区的情感流变与异质性认同 [Toward the Third Space: Emotional Dynamics and
+    Heterogeneous Identities in Heritage Communities during Urban Renewal]
   author: Yang, Chengcheng
   year: 2024
+  entry_type: article
   journal: 热带地理 [Tropical Geography]
   volume: "44"
   number: "8"
@@ -108,14 +124,19 @@
   doi: 10.13284/j.cnki.rddl.20230885
   selected: false
   bibtex_show: true
-- citation_key: yang2023industrialheritage
-  entry_type: article
-  title: 工业遗产适应性更新的城市公共空间转向 [The shift of urban public space towards adaptive renewal of industrial heritage]
+  citation_key: yang2024thirdspace
+  draft: false
+- title: >-
+    工业遗产适应性更新的城市公共空间转向 [The shift of urban public space towards adaptive renewal
+    of industrial heritage]
   author: Yang, Chengcheng
   year: 2023
+  entry_type: article
   journal: 城市观察 [Urban Insight]
   number: "2"
   pages: 123–135+163
   doi: 10.3969/j.issn.1674-7178.2023.02.010
   selected: false
   bibtex_show: true
+  citation_key: yang2023industrialheritage
+  draft: false
