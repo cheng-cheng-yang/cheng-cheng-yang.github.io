@@ -7,7 +7,7 @@ subtitle: >-
   Ethnography
 profile:
   align: right
-  image: /assets/img/Weixin Image_20250320191945.jpg
+  image: /assets/img/chengcheng-yang.jpg
   image_circular: false
   more_info: ""
 selected_papers: true
