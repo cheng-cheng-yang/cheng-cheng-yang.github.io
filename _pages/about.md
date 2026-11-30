@@ -2,7 +2,7 @@
 layout: about
 permalink: /
 title: About
-subtitle: Social anthropologist studying culture, development and social change
+subtitle: ""
 profile:
   align: right
   image: /assets/img/chengcheng-yang.jpg
@@ -23,7 +23,7 @@ Hello and welcome! I'm a social anthropologist and currently a Visiting Research
 
 A little about me. I grew up in Guangxi, a Zhuang autonomous region in southern China, and moved to eastern China for university. My studies took me to Nanjing, Shanghai and Hangzhou, with some time spent abroad at the University of California, San Diego, and later at the University of Groningen. Living in different places has shaped much of how I see the world.
 
-I took a somewhat winding route into anthropology. I studied Human Resources Management as an undergraduate before moving into Urban Culture Studies for my master's. In 2025, I completed my PhD in Sociology at Zhejiang University. I still enjoy working across disciplines and learning from people who approach the same questions in very different ways.
+I took a somewhat winding route into anthropology. I studied Human Resources Management as an undergraduate (2018) before moving into Urban Culture Studies for my master's (2021). In 2025, I completed my PhD in Sociology at Zhejiang University. I still enjoy working across disciplines and learning from people who approach the same questions in very different ways.
 
 Much of my research has grown out of a simple curiosity about how people live through social and economic change. During my master's, I spent time with traditional craftworkers in rural China, learning how they made a living in a changing economy. My PhD took me into communities undergoing state-led heritage development. I became interested in what happens when ambitious development plans meet everyday life, and how people respond in ways that are sometimes quite unexpected.
 
