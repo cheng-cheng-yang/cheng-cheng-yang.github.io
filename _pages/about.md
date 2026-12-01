@@ -19,7 +19,7 @@ latest_posts:
   scrollable: false
   limit: 3
 ---
-Hello and welcome! I'm a social anthropologist and currently a Visiting Research Fellow at the University of Groningen in the Netherlands.
+Hello and welcome! I'm a social anthropologist and currently a Research Fellow at the University of Groningen in the Netherlands.
 
 A little about me. I grew up in Guangxi, a Zhuang autonomous region in southern China, and moved to eastern China for university. My studies took me to Nanjing, Shanghai and Hangzhou, with some time spent abroad at the University of California, San Diego, and later at the University of Groningen. Living in different places has shaped much of how I see the world.
 
